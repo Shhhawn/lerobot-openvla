@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude internal
+.claude/
+
+# Upstream lerobot repo (separate repository)
+lerobot/
+
+# Datasets (large, not tracked in git)
+my_dataset_v2/
+my_dataset_v2-backup/
+my_dataset_v3/
+my_local_dataset/
+*.zip
+
+# Training checkpoints (large, regeneratable)
+vla_so100_checkpoints/
+old_vla_so100_checkpoints/
+old_2_vla_so100_checkpoints/
+old_3_vla_so100_checkpoints/
+
+# Cached vision features (large, regeneratable via precompute_features.py)
+cached_vision_features/
+
+# Debug episode exports
+episode75_export/
+episode76_export/
+episode290_export/
+
+# Training outputs
+outputs/

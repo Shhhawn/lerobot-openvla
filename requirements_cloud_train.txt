@@ -1,0 +1,45 @@
+# ============================================================
+# OpenVLA QLoRA 云端训练环境
+# ============================================================
+# ⚠️ 不能一键安装！lerobot 和 transformers 对 huggingface-hub
+#    的版本要求互斥。必须按下面 3 步走：
+#
+#   Step 1: 安装无冲突的包
+#     pip install torch torchvision torchcodec opencv-python numpy Pillow datasets av safetensors einops timm peft bitsandbytes accelerate
+#
+#   Step 2: 先装 lerobot（它会拉上 huggingface-hub>=1.0）
+#     pip install lerobot>=0.5.0
+#
+#   Step 3: 强装 transformers，它会自动把 huggingface-hub 降回 0.36.x
+#     pip install transformers==4.45.0
+#
+#   验证: python -c "import transformers; import lerobot; print('OK')"
+# ============================================================
+#
+# 以下是完整包清单（仅供参考，不要直接 pip install -r）
+
+# ===== 深度学习框架 =====
+torch>=2.5.0
+torchvision>=0.20.0
+
+# ===== LoRA + 量化（无冲突，可任意顺序安装）=====
+peft>=0.10.0
+bitsandbytes>=0.43.0
+accelerate>=0.28.0
+
+# ===== 视频解码 =====
+torchcodec
+opencv-python>=4.8.0
+
+# ===== 工具库 =====
+numpy>=1.24.0
+Pillow>=10.0.0
+datasets
+av
+safetensors
+einops
+timm
+
+# ===== 以下两个互斥，必须按 Step 2→3 顺序装 =====
+# lerobot>=0.5.0          # 要求 huggingface-hub>=1.0
+# transformers==4.45.0    # 要求 huggingface-hub<1.0, 会降级

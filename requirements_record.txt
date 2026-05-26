@@ -1,0 +1,23 @@
+# ============================================================
+# LeRobot 录制环境 (lerobot_win)
+# 安装: pip install -r requirements_record.txt
+# ============================================================
+
+torch>=2.0.0
+torchvision>=0.15.0
+
+# LeRobot 核心录制功能 (dataset + hardware + viz)
+lerobot[dataset,hardware,viz]>=0.5.0
+
+# 录制脚本导入链需要 transformers (lerobot-record → control_utils → policies → smolvla)
+transformers>=5.4.0,<5.6.0
+huggingface-hub>=1.0.0,<2.0.0
+
+# 摄像头
+opencv-python>=4.8.0
+
+# 硬件串口通信
+pyserial>=3.5
+
+# NVIDIA GPU 视频编码 (h264_nvenc)
+av>=10.0.0
